@@ -31,6 +31,7 @@ function MoviesModel() {
         return response.json();
       })
       .then(function (data) {
+        console.log("Datos recibidos:", data);
         var movieObjects = data.movies.map(function (movieData) {
           return new Movie(movieData.title, movieData.genre);
         });
@@ -39,10 +40,10 @@ function MoviesModel() {
         console.log("Películas cargadas correctamente desde el servidor");
       })
       .catch(function (error) {
+        console.error("Error al cargar películas:", error);
         self.hasError(true);
-        self.errorMessage("Error cargando las películas: " + error.message);
+        self.errorMessage("❌ Error cargando las películas: " + error.message);
         self.isLoading(false);
-        console.error("Error loading movies:", error);
 
         self.loadSampleData();
       });
@@ -52,10 +53,23 @@ function MoviesModel() {
     var newMovie = new Movie("Nueva película", genre);
     newMovie.isEditing(true);
     self.movies.push(newMovie);
+
+    setTimeout(function () {
+      var inputs = document.querySelectorAll(".movie-title-input");
+      if (inputs.length > 0) {
+        var lastInput = inputs[inputs.length - 1];
+        lastInput.focus();
+        lastInput.select();
+      }
+    }, 100);
   };
 
   self.removeMovie = function (movie) {
-    self.movies.remove(movie);
+    if (
+      confirm('¿Estás seguro de que quieres eliminar "' + movie.title() + '"?')
+    ) {
+      self.movies.remove(movie);
+    }
   };
 
   self.moviesToShow = ko.pureComputed(function () {
@@ -66,49 +80,45 @@ function MoviesModel() {
       return movie.genre === desiredGenre;
     });
   });
-
-  self.showMovieElement = function (elem) {
-    if (elem.nodeType === 1) {
-      elem.style.display = "none";
-      setTimeout(function () {
-        elem.style.display = "";
-        elem.style.opacity = 0;
-        var fadeIn = function () {
-          var opacity = parseFloat(elem.style.opacity) || 0;
-          if (opacity < 1) {
-            elem.style.opacity = opacity + 0.1;
-            setTimeout(fadeIn, 50);
-          }
-        };
-        fadeIn();
-      }, 10);
-    }
-  };
-
-  self.hideMovieElement = function (elem) {
-    if (elem.nodeType === 1) {
-      var fadeOut = function () {
-        var opacity = parseFloat(elem.style.opacity) || 1;
-        if (opacity > 0) {
-          elem.style.opacity = opacity - 0.1;
-          setTimeout(fadeOut, 50);
-        } else {
-          elem.parentNode.removeChild(elem);
-        }
-      };
-      fadeOut();
-    }
-  };
 }
 
 ko.bindingHandlers.hasFocus = {
+  init: function (element, valueAccessor) {
+    var value = valueAccessor();
+
+    var focusHandler = function () {
+      value(true);
+    };
+
+    var blurHandler = function () {
+      value(false);
+    };
+
+    element.addEventListener("focus", focusHandler);
+    element.addEventListener("blur", blurHandler);
+
+    ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
+      element.removeEventListener("focus", focusHandler);
+      element.removeEventListener("blur", blurHandler);
+    });
+  },
   update: function (element, valueAccessor) {
     var value = ko.unwrap(valueAccessor());
+
     if (value) {
       setTimeout(function () {
-        element.focus();
-        element.select();
-      }, 0);
+        if (document.activeElement !== element) {
+          console.log("Aplicando focus al elemento:", element);
+          element.focus();
+          element.select();
+        }
+      }, 10);
     }
   },
 };
+
+document.addEventListener("DOMContentLoaded", function () {
+  var moviesModel = new MoviesModel();
+  ko.applyBindings(moviesModel);
+  moviesModel.loadMovies();
+});
