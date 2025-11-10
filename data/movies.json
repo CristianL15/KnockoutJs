@@ -51,6 +51,10 @@
     {
       "title": "Harry Potter",
       "genre": "fantasy"
+    },
+    {
+      "title": "Rapidos y furiosos",
+      "genre": "action"
     }
   ]
 }

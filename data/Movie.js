@@ -1,24 +1,27 @@
 function Movie(title, genre) {
   var self = this;
-
   self.title = ko.observable(title);
   self.genre = genre;
   self.isEditing = ko.observable(false);
 
   self.startEditing = function () {
-    console.log("Iniciando edición para:", title);
     self.isEditing(true);
   };
 
   self.finishEditing = function () {
-    console.log("Finalizando edición para:", self.title());
+    if (self.title().trim() === "") {
+      self.title("Sin título");
+    }
     self.isEditing(false);
+    var viewModel = ko.dataFor(document.body);
+    viewModel.saveToJson();
   };
 
   self.handleKeyPress = function (data, event) {
     if (event.keyCode === 13) {
       self.finishEditing();
     }
+    return true;
   };
 
   self.getGenreName = function (genre) {

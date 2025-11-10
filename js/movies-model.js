@@ -37,15 +37,44 @@ function MoviesModel() {
         });
         self.movies(movieObjects);
         self.isLoading(false);
-        console.log("Películas cargadas correctamente desde el servidor");
       })
       .catch(function (error) {
         console.error("Error al cargar películas:", error);
         self.hasError(true);
-        self.errorMessage("❌ Error cargando las películas: " + error.message);
+        self.errorMessage("Error cargando las películas: " + error.message);
         self.isLoading(false);
 
         self.loadSampleData();
+      });
+  };
+
+  self.saveToJson = function () {
+    const movieData = {
+      movies: self.movies().map(function (movie) {
+        return {
+          title: movie.title(),
+          genre: movie.genre,
+        };
+      }),
+    };
+
+    fetch("/save-movies", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(movieData, null, 2),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Error al guardar las películas");
+        }
+        console.log("Películas guardadas correctamente");
+      })
+      .catch(function (error) {
+        console.error("Error saving movies:", error);
+        self.hasError(true);
+        self.errorMessage("Error guardando las películas: " + error.message);
       });
   };
 
@@ -53,6 +82,7 @@ function MoviesModel() {
     var newMovie = new Movie("Nueva película", genre);
     newMovie.isEditing(true);
     self.movies.push(newMovie);
+    self.saveToJson();
 
     setTimeout(function () {
       var inputs = document.querySelectorAll(".movie-title-input");
@@ -65,11 +95,8 @@ function MoviesModel() {
   };
 
   self.removeMovie = function (movie) {
-    if (
-      confirm('¿Estás seguro de que quieres eliminar "' + movie.title() + '"?')
-    ) {
-      self.movies.remove(movie);
-    }
+    self.movies.remove(movie);
+    self.saveToJson();
   };
 
   self.moviesToShow = ko.pureComputed(function () {
