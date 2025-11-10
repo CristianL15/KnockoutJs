@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filtro de Películas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.min.js"></script>
+    <script src="data/Movie.js"></script>
+    <script src="viewModel.js"></script>
+  </head>
+  <body>
+    <h2>Catálogo de Películas</h2>
+
+    <div class="stats">
+      <p>Total de películas: <strong data-bind="text: totalMovies"></strong></p>
+      <p>
+        Películas visibles:
+        <strong data-bind="text: visibleMoviesCount"></strong>
+      </p>
+    </div>
+
+    <p>
+      <label>
+        <input type="checkbox" data-bind="checked: displayAdvancedOptions" />
+        Mostrar opciones avanzadas
+      </label>
+    </p>
+
+    <div class="options-panel">
+      <p>Filtrar por género:</p>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="all"
+          data-bind="checked: genreToShow"
+        />
+        Todas
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="action"
+          data-bind="checked: genreToShow"
+        />
+        Acción
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="comedy"
+          data-bind="checked: genreToShow"
+        />
+        Comedia
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="drama"
+          data-bind="checked: genreToShow"
+        />
+        Drama
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="sci-fi"
+          data-bind="checked: genreToShow"
+        />
+        Ciencia Ficción
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="fantasy"
+          data-bind="checked: genreToShow"
+        />
+        Fantasía
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="genre"
+          value="horror"
+          data-bind="checked: genreToShow"
+        />
+        Terror
+      </label>
+    </div>
+
+    <div class="loading" data-bind="visible: isLoading">
+      Cargando películas desde el servidor...
+    </div>
+
+    <div class="error" data-bind="visible: hasError, text: errorMessage"></div>
+
+    <div data-bind="foreach: moviesToShow">
+      <div class="movie" data-bind="attr: { 'class': 'movie ' + genre }">
+        <div
+          data-bind="if: !isEditing()"
+          class="movie-content"
+          style="display: flex; align-items: center; flex-grow: 1"
+        >
+          <span
+            class="movie-title"
+            data-bind="text: title, click: startEditing"
+          ></span>
+          <span
+            class="movie-genre"
+            data-bind="text: getGenreName(genre)"
+          ></span>
+        </div>
+        <div
+          data-bind="if: isEditing"
+          class="movie-content"
+          style="display: flex; align-items: center; flex-grow: 1"
+        >
+          <input
+            type="text"
+            class="movie-title-input"
+            data-bind="textInput: title, hasFocus: isEditing, event: { blur: finishEditing, keypress: handleKeyPress }"
+          />
+          <span
+            class="movie-genre"
+            data-bind="text: getGenreName(genre)"
+          ></span>
+        </div>
+        <div class="movie-actions">
+          <button
+            class="edit-btn"
+            data-bind="click: startEditing, visible: !isEditing()"
+          >
+            Editar
+          </button>
+          <button
+            class="edit-btn"
+            data-bind="click: finishEditing, visible: isEditing"
+          >
+            Guardar
+          </button>
+          <button class="delete-btn" data-bind="click: $parent.removeMovie">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p>
+        <button data-bind="click: addMovie.bind($data, 'action')">
+          Añadir película de acción
+        </button>
+        <button data-bind="click: addMovie.bind($data, 'comedy')">
+          Añadir comedia
+        </button>
+        <button data-bind="click: addMovie.bind($data, 'drama')">
+          Añadir drama
+        </button>
+        <button data-bind="click: addMovie.bind($data, 'sci-fi')">
+          Añadir ciencia ficción
+        </button>
+        <button data-bind="click: addMovie.bind($data, 'fantasy')">
+          Añadir fantasía
+        </button>
+        <button data-bind="click: addMovie.bind($data, 'horror')">
+          Añadir terror
+        </button>
+      </p>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        let moviesModel = new MoviesModel();
+        ko.applyBindings(moviesModel);
+        moviesModel.loadMovies();
+      });
+    </script>
+  </body>
+</html>

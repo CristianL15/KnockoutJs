@@ -1,0 +1,56 @@
+{
+  "movies": [
+    {
+      "title": "The Matrix",
+      "genre": "sci-fi"
+    },
+    {
+      "title": "John Wick",
+      "genre": "action"
+    },
+    {
+      "title": "The Godfather",
+      "genre": "drama"
+    },
+    {
+      "title": "Superbad",
+      "genre": "comedy"
+    },
+    {
+      "title": "Inception",
+      "genre": "sci-fi"
+    },
+    {
+      "title": "Mad Max: Fury Road",
+      "genre": "action"
+    },
+    {
+      "title": "The Shawshank Redemption",
+      "genre": "drama"
+    },
+    {
+      "title": "Anchorman",
+      "genre": "comedy"
+    },
+    {
+      "title": "The Lord of the Rings",
+      "genre": "fantasy"
+    },
+    {
+      "title": "The Conjuring",
+      "genre": "horror"
+    },
+    {
+      "title": "Avengers: Endgame",
+      "genre": "action"
+    },
+    {
+      "title": "Get Out",
+      "genre": "horror"
+    },
+    {
+      "title": "Harry Potter",
+      "genre": "fantasy"
+    }
+  ]
+}

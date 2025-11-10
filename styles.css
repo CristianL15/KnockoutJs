@@ -1,0 +1,169 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+h2 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.movie {
+  background-color: white;
+  border-radius: 5px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.movie:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.action {
+  border-left: 5px solid #e74c3c;
+}
+.comedy {
+  border-left: 5px solid #f39c12;
+}
+.drama {
+  border-left: 5px solid #3498db;
+}
+.sci-fi {
+  border-left: 5px solid #9b59b6;
+}
+.fantasy {
+  border-left: 5px solid #1abc9c;
+}
+.horror {
+  border-left: 5px solid #8e44ad;
+}
+
+.movie-title {
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 3px;
+  transition: background-color 0.2s;
+  flex-grow: 1;
+}
+
+.movie-title:hover {
+  background-color: #f0f0f0;
+}
+
+.movie-title-input {
+  width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #3498db;
+  border-radius: 3px;
+  font-size: 1em;
+}
+
+.movie-genre {
+  color: #7f8c8d;
+  font-size: 0.9em;
+  font-style: italic;
+  min-width: 120px;
+  text-align: right;
+}
+
+.movie-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: 15px;
+}
+
+label {
+  display: inline-block;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+.options-panel {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.edit-btn {
+  background-color: #2ecc71;
+  padding: 5px 10px;
+  font-size: 0.8em;
+}
+
+.edit-btn:hover {
+  background-color: #27ae60;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  padding: 5px 10px;
+  font-size: 0.8em;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #7f8c8d;
+}
+
+.error {
+  background-color: #e74c3c;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+.stats {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.stats p {
+  margin: 5px 0;
+  color: #7f8c8d;
+}
+
+.server-info {
+  background-color: #3498db;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+  text-align: center;
+}
